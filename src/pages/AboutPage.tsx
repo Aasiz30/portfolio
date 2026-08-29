@@ -18,6 +18,9 @@ export const AboutPage: React.FC = () => {
   const { settings } = useSiteSettings();
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
+  // Default 2D cartoon male developer avatar
+  const currentAvatar = settings.avatar_url || 'https://api.dicebear.com/7.x/avataaars/svg?seed=AshishDeveloper&clothing=graphicShirt&clothesColor=262e33&skinColor=edb98a&hairColor=2c1b18&facialHairProbability=100&facialHair=beardLight&top=shortHairShortFlat&backgroundColor=0d1117';
+
   useEffect(() => {
     document.title = `About ${settings.name} | Background & Engineering Philosophy`;
   }, [settings.name]);
@@ -58,20 +61,24 @@ export const AboutPage: React.FC = () => {
           {/* Portrait Column */}
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md">
-              <div className="relative bg-[#111111] border border-white/10 p-4 shadow-2xl">
-                <div className="relative aspect-4/5 overflow-hidden bg-zinc-900 border border-white/10">
+              <div className="relative bg-[#111111] border border-white/10 p-4 shadow-2xl group">
+                
+                <div className="relative aspect-4/5 overflow-hidden bg-zinc-950 border border-white/10 flex items-center justify-center">
                   <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80"
+                    src={currentAvatar}
                     alt={settings.name}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+                    className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 pointer-events-none" />
                   
                   {/* Floating Bio Label */}
                   <div className="absolute bottom-4 left-4 right-4 p-4 bg-black/80 backdrop-blur-md border border-white/10">
-                    <div className="font-display font-bold uppercase tracking-tight text-white text-base">
-                      {settings.name}
+                    <div className="font-display font-bold uppercase tracking-tight text-white text-base flex items-center justify-between">
+                      <span>{settings.name}</span>
+                      <span className="text-[9px] font-mono font-normal uppercase text-[#0066FF] bg-[#0066FF]/10 px-1.5 py-0.5 border border-[#0066FF]/20">
+                        Lead Engineer
+                      </span>
                     </div>
                     <div className="text-[11px] text-[#0066FF] font-mono flex items-center gap-1.5 mt-1 uppercase tracking-wider">
                       <MapPin className="w-3.5 h-3.5" />

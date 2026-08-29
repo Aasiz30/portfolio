@@ -25,7 +25,8 @@ export const PERSONAL_INFO = {
   availabilityStatus: "Available for select freelance contracts & consulting (Q3/Q4)",
   experienceYears: "1",
   projectsCompleted: "1",
-  clientSatisfaction: "99%"
+  clientSatisfaction: "99%",
+  avatar_url: "https://api.dicebear.com/7.x/avataaars/svg?seed=AshishDeveloper&clothing=graphicShirt&clothesColor=262e33&skinColor=edb98a&hairColor=2c1b18&facialHairProbability=100&facialHair=beardLight&top=shortHairShortFlat&backgroundColor=0d1117"
 };
 
 export const MOCK_PROJECTS: Project[] = [

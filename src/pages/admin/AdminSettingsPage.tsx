@@ -17,7 +17,8 @@ import {
   Upload,
   RefreshCw,
   Eye,
-  Type
+  Type,
+  User
 } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { SiteSettings, HeroBackgroundType } from '../../types';
@@ -41,12 +42,52 @@ const BACKGROUND_TYPES: { id: HeroBackgroundType; label: string; desc: string }[
   { id: 'solid', label: 'Minimal Slate', desc: 'Ultra-clean deep obsidian minimalist tone' },
 ];
 
+const CARTOON_AVATAR_PRESETS = [
+  {
+    id: 'cartoon-1',
+    name: '2D Dev with Beard (Default)',
+    role: 'Full-Stack Craftsman',
+    url: 'https://api.dicebear.com/7.x/avataaars/svg?seed=AshishDeveloper&clothing=graphicShirt&clothesColor=262e33&skinColor=edb98a&hairColor=2c1b18&facialHairProbability=100&facialHair=beardLight&top=shortHairShortFlat&backgroundColor=0d1117'
+  },
+  {
+    id: 'cartoon-2',
+    name: '2D Tech Lead with Glasses',
+    role: 'Lead Architect',
+    url: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alexander&clothing=hoodie&clothesColor=0066ff&accessoriesProbability=100&accessories=prescription02&skinColor=f8d25c&hairColor=2c1b18&top=shortHairTheCaesar&backgroundColor=090d16'
+  },
+  {
+    id: 'cartoon-3',
+    name: '2D Adventurer Dev',
+    role: 'Modern Creator',
+    url: 'https://api.dicebear.com/7.x/adventurer/svg?seed=AshishCartoon&skinColor=ecad80&backgroundColor=0f172a'
+  },
+  {
+    id: 'cartoon-4',
+    name: '2D Minimal Persona',
+    role: 'Product Engineer',
+    url: 'https://api.dicebear.com/7.x/personas/svg?seed=DevAshish&backgroundColor=0a0f1d'
+  },
+  {
+    id: 'cartoon-5',
+    name: '2D Tech Cap Developer',
+    role: 'Frontend Specialist',
+    url: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus&top=hat&clothing=collarAndSweater&skinColor=edb98a&hairColor=2c1b18&facialHairProbability=100&facialHair=beardMedium&backgroundColor=0d1117'
+  },
+  {
+    id: 'cartoon-6',
+    name: '2D Comic / Anime Tech',
+    role: 'UI/UX Craftsman',
+    url: 'https://api.dicebear.com/7.x/lorelei/svg?seed=AshishDev&backgroundColor=090e17'
+  }
+];
+
 export const AdminSettingsPage: React.FC = () => {
   const { settings, updateSettings, loading } = useSiteSettings();
   const [formData, setFormData] = useState<SiteSettings>(settings);
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -55,6 +96,38 @@ export const AdminSettingsPage: React.FC = () => {
       setFormData(settings);
     }
   }, [settings]);
+
+  const handleAvatarFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploadingAvatar(true);
+    setError(null);
+    try {
+      const res = await uploadFileToStorage(file, 'avatars');
+      if (res.success && res.url) {
+        setFormData((prev) => ({
+          ...prev,
+          avatar_url: res.url,
+        }));
+      } else {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          if (event.target?.result) {
+            setFormData((prev) => ({
+              ...prev,
+              avatar_url: event.target?.result as string,
+            }));
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Error uploading avatar');
+    } finally {
+      setIsUploadingAvatar(false);
+    }
+  };
 
   const handleImageFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -538,6 +611,136 @@ export const AdminSettingsPage: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, availability_status: e.target.value })}
                 className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white focus:outline-hidden focus:border-[#0066FF]"
               />
+            </div>
+          </div>
+
+          {/* Profile Photo / Avatar Management */}
+          <div className="pt-4 border-t border-white/10 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <User className="w-4 h-4 text-[#0066FF]" />
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-white font-mono">
+                  Profile Avatar / Portrait (About Page)
+                </label>
+              </div>
+              <span className="text-[10px] text-zinc-500 font-mono uppercase">
+                Admin Exclusive Control
+              </span>
+            </div>
+
+            <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">
+              Select a 2D cartoon avatar preset, upload your own avatar file, or enter a direct image URL. This avatar is displayed on the public About page.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start bg-black/50 border border-white/10 p-4">
+              {/* Preview */}
+              <div className="md:col-span-3 flex flex-col items-center">
+                <div className="relative aspect-4/5 w-full max-w-[130px] bg-black border border-white/20 overflow-hidden shadow-lg">
+                  <img
+                    src={formData.avatar_url || 'https://api.dicebear.com/7.x/avataaars/svg?seed=AshishDeveloper&clothing=graphicShirt&clothesColor=262e33&skinColor=edb98a&hairColor=2c1b18&facialHairProbability=100&facialHair=beardLight&top=shortHairShortFlat&backgroundColor=0d1117'}
+                    alt="Avatar preview"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                  <span className="absolute bottom-1.5 left-1.5 right-1.5 text-[8px] font-mono uppercase tracking-wider text-center text-zinc-300 bg-black/80 px-1 py-0.5 border border-white/10">
+                    Live Preview
+                  </span>
+                </div>
+                <span className="text-[9px] text-zinc-500 font-mono mt-1.5">
+                  About Page Portrait
+                </span>
+              </div>
+
+              {/* Controls */}
+              <div className="md:col-span-9 space-y-4">
+                {/* 2D Cartoon Presets */}
+                <div>
+                  <label className="block text-[10px] uppercase font-mono text-zinc-400 mb-2 flex items-center gap-1.5">
+                    <Sparkles className="w-3 h-3 text-[#0066FF]" />
+                    <span>Choose 2D Cartoon Male Presets:</span>
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {CARTOON_AVATAR_PRESETS.map((preset) => {
+                      const isSelected = formData.avatar_url === preset.url;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => setFormData({ ...formData, avatar_url: preset.url })}
+                          className={`p-2 bg-black border text-left flex items-center gap-2.5 transition-all cursor-pointer ${
+                            isSelected
+                              ? 'border-[#0066FF] ring-1 ring-[#0066FF] bg-[#0066FF]/10'
+                              : 'border-white/10 hover:border-white/30'
+                          }`}
+                        >
+                          <img
+                            src={preset.url}
+                            alt={preset.name}
+                            referrerPolicy="no-referrer"
+                            className="w-8 h-8 object-cover border border-white/10 shrink-0"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="text-[10px] font-bold text-white truncate">
+                              {preset.name}
+                            </div>
+                            <div className="text-[8px] text-zinc-400 font-mono truncate">
+                              {preset.role}
+                            </div>
+                          </div>
+                          {isSelected && (
+                            <Check className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Upload & URL Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2 border-t border-white/10">
+                  {/* File Upload Button */}
+                  <div className="sm:col-span-5">
+                    <label className="block text-[10px] uppercase font-mono text-zinc-400 mb-1">
+                      Upload Custom Avatar File
+                    </label>
+                    <label className="flex items-center justify-center gap-2 px-3 py-2 bg-white/5 hover:bg-white/10 border border-dashed border-white/20 hover:border-[#0066FF] text-white text-xs font-mono uppercase tracking-wider cursor-pointer transition-colors">
+                      {isUploadingAvatar ? (
+                        <>
+                          <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#0066FF]" />
+                          <span>Uploading...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-3.5 h-3.5 text-[#0066FF]" />
+                          <span>Browse Image</span>
+                        </>
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleAvatarFileUpload}
+                        disabled={isUploadingAvatar}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+
+                  {/* Direct Image URL */}
+                  <div className="sm:col-span-7">
+                    <label className="block text-[10px] uppercase font-mono text-zinc-400 mb-1">
+                      Or Direct Image / SVG URL
+                    </label>
+                    <input
+                      type="url"
+                      value={formData.avatar_url || ''}
+                      onChange={(e) => setFormData({ ...formData, avatar_url: e.target.value })}
+                      placeholder="https://api.dicebear.com/7.x/avataaars/svg?..."
+                      className="w-full px-3 py-2 bg-black border border-white/10 text-white text-xs font-mono focus:outline-hidden focus:border-[#0066FF]"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

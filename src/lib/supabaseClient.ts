@@ -72,6 +72,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   experience_years: PERSONAL_INFO.experienceYears,
   projects_completed: PERSONAL_INFO.projectsCompleted,
   client_satisfaction: PERSONAL_INFO.clientSatisfaction,
+  avatar_url: PERSONAL_INFO.avatar_url,
   hero_background_type: 'grid',
   hero_background_url: '',
   accent_color: '#0066FF',

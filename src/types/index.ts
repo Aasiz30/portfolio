@@ -61,6 +61,7 @@ export interface SiteSettings {
   experience_years: string;
   projects_completed: string;
   client_satisfaction: string;
+  avatar_url?: string;
   // Exact 4 Direct Contact Channels
   whatsapp_number: string;
   facebook_url: string;
