@@ -145,22 +145,55 @@ CREATE TABLE IF NOT EXISTS messages (
 -- ----------------------------------------------------------------------------
 -- 9. SITE SETTINGS TABLE
 -- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS site_settings (
-  id TEXT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS settings (
+  id TEXT PRIMARY KEY DEFAULT 'site-config-default',
   name TEXT NOT NULL,
   title TEXT NOT NULL,
   role_subtitle TEXT,
   email TEXT NOT NULL,
+  contact_email TEXT NOT NULL,
   phone TEXT,
+  whatsapp_number TEXT,
+  facebook_url TEXT,
+  instagram_url TEXT,
   location TEXT,
   availability_status TEXT,
   experience_years TEXT,
   projects_completed TEXT,
   client_satisfaction TEXT,
-  social_github TEXT,
-  social_linkedin TEXT,
-  social_facebook TEXT,
-  social_twitter TEXT,
+  accent_color TEXT DEFAULT '#0066FF',
+  hero_background_type TEXT DEFAULT 'grid',
+  hero_background_url TEXT,
+  font_heading TEXT DEFAULT 'Syne',
+  font_body TEXT DEFAULT 'Inter',
+  text_size_scale TEXT DEFAULT 'medium',
+  text_color_theme TEXT DEFAULT 'classic',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS site_settings (
+  id TEXT PRIMARY KEY DEFAULT 'site-config-default',
+  name TEXT NOT NULL,
+  title TEXT NOT NULL,
+  role_subtitle TEXT,
+  email TEXT NOT NULL,
+  contact_email TEXT,
+  phone TEXT,
+  whatsapp_number TEXT,
+  facebook_url TEXT,
+  instagram_url TEXT,
+  location TEXT,
+  availability_status TEXT,
+  experience_years TEXT,
+  projects_completed TEXT,
+  client_satisfaction TEXT,
+  accent_color TEXT DEFAULT '#0066FF',
+  hero_background_type TEXT DEFAULT 'grid',
+  hero_background_url TEXT,
+  font_heading TEXT DEFAULT 'Syne',
+  font_body TEXT DEFAULT 'Inter',
+  text_size_scale TEXT DEFAULT 'medium',
+  text_color_theme TEXT DEFAULT 'classic',
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
@@ -175,11 +208,13 @@ ALTER TABLE reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE services ENABLE ROW LEVEL SECURITY;
 ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
 
 -- Public can read projects, services, site_settings, and reviews
 CREATE POLICY "Public Read Projects" ON projects FOR SELECT USING (true);
 CREATE POLICY "Public Read Services" ON services FOR SELECT USING (true);
+CREATE POLICY "Public Read Settings" ON settings FOR SELECT USING (true);
 CREATE POLICY "Public Read Site Settings" ON site_settings FOR SELECT USING (true);
 CREATE POLICY "Public Read Reviews" ON reviews FOR SELECT USING (true);
 

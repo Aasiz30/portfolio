@@ -136,7 +136,7 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const handleOAuthSignIn = async (provider: 'google' | 'facebook' | 'twitter') => {
+  const handleOAuthSignIn = async (provider: 'google' | 'facebook') => {
     setError(null);
     setOauthLoading(provider);
 
@@ -166,12 +166,6 @@ export const LoginPage: React.FC = () => {
         navigate(destination, { replace: true });
       }, 700);
     }
-  };
-
-  const handleTikTokLogin = () => {
-    // TODO: TikTok is not a native Supabase OAuth provider and requires a custom OAuth2
-    // endpoint flow via Supabase Edge Functions or backend authorization server.
-    setError('TikTok authentication requires custom OAuth2 integration and will be available in a future release.');
   };
 
   return (
@@ -273,9 +267,9 @@ export const LoginPage: React.FC = () => {
           </motion.div>
         )}
 
-        {/* Social Authentication Buttons */}
-        <div className="space-y-2.5 mb-6">
-          <div className="grid grid-cols-3 gap-2">
+        {/* Social Authentication Buttons (Google & Facebook) */}
+        <div className="mb-6">
+          <div className="grid grid-cols-2 gap-3">
             {/* Google */}
             <button
               type="button"
@@ -311,37 +305,12 @@ export const LoginPage: React.FC = () => {
               disabled={Boolean(oauthLoading)}
               className="flex items-center justify-center gap-2 py-2.5 px-3 bg-black border border-white/10 hover:border-white/30 text-zinc-300 hover:text-white text-xs font-mono transition-colors disabled:opacity-50"
             >
-              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <svg className="w-3.5 h-3.5 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
               <span>Facebook</span>
             </button>
-
-            {/* Twitter / X */}
-            <button
-              type="button"
-              onClick={() => handleOAuthSignIn('twitter')}
-              disabled={Boolean(oauthLoading)}
-              className="flex items-center justify-center gap-2 py-2.5 px-3 bg-black border border-white/10 hover:border-white/30 text-zinc-300 hover:text-white text-xs font-mono transition-colors disabled:opacity-50"
-            >
-              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-              <span>X / Twitter</span>
-            </button>
           </div>
-
-          {/* Continue with TikTok (Placeholder with visible TODO) */}
-          <button
-            type="button"
-            onClick={handleTikTokLogin}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-black border border-white/10 hover:border-white/30 text-zinc-300 hover:text-white text-xs font-mono transition-colors group"
-          >
-            <svg className="w-3.5 h-3.5 text-zinc-400 group-hover:text-cyan-400 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.69 6.34 6.34 0 0 0 9.34 22a6.34 6.34 0 0 0 6.34-6.31V9.2a8.38 8.38 0 0 0 3.91 1.25V7.05a4.78 4.78 0 0 1 0-.36z" />
-            </svg>
-            <span>Continue with TikTok</span>
-          </button>
         </div>
 
         {/* Divider */}

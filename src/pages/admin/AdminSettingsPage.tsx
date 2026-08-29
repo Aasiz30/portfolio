@@ -9,9 +9,9 @@ import {
   Phone, 
   MapPin, 
   Sparkles,
-  Github,
-  Linkedin,
-  Twitter,
+  Facebook,
+  Instagram,
+  MessageCircle,
   Palette,
   Image as ImageIcon,
   Upload,
@@ -542,42 +542,108 @@ export const AdminSettingsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Section 2: Contact Information */}
+        {/* Section 2: Contact & Social Channels */}
         <div className="p-6 sm:p-8 bg-[#111111] border border-white/10 space-y-6">
-          <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-            <Mail className="w-4 h-4" style={{ color: currentAccent }} />
-            <h3 className="font-display font-bold uppercase text-white text-sm">
-              Public Contact Channels
-            </h3>
+          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="flex items-center gap-2">
+              <Mail className="w-4 h-4" style={{ color: currentAccent }} />
+              <h3 className="font-display font-bold uppercase text-white text-sm">
+                Direct Contact Channels (4 Global Endpoints)
+              </h3>
+            </div>
+            <span className="text-[10px] text-zinc-500 uppercase">Synchronized in Footer & Contact Page</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-[10px] uppercase text-zinc-400 mb-1.5">
-                Primary Contact Email *
-              </label>
+          <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">
+            Configure the 4 active direct contact channels used throughout the public website: WhatsApp (direct chat), Facebook, Instagram, and Email.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {/* 1. WhatsApp Number */}
+            <div className="p-4 bg-black/60 border border-white/10 space-y-2">
+              <div className="flex items-center gap-2 text-emerald-400">
+                <MessageCircle className="w-3.5 h-3.5" />
+                <label className="block text-[10px] font-bold uppercase tracking-wider">
+                  1. WhatsApp Number (wa.me direct chat)
+                </label>
+              </div>
               <input
-                type="email"
-                required
-                value={formData.email || ''}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white focus:outline-hidden focus:border-[#0066FF]"
+                type="text"
+                value={formData.whatsapp_number || ''}
+                onChange={(e) => setFormData({ ...formData, whatsapp_number: e.target.value })}
+                placeholder="e.g. 9779800000000 or +977 980-0000000"
+                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white text-xs focus:outline-hidden focus:border-[#0066FF]"
               />
-              <span className="text-[10px] text-zinc-400 mt-1 block">
-                Shown in Footer, Contact page, and About page.
+              <span className="text-[10px] text-zinc-500 block">
+                Automatically opens a direct WhatsApp chat via <code className="text-emerald-400">https://wa.me/&lt;number&gt;</code> in a new tab.
               </span>
             </div>
 
-            <div>
-              <label className="block text-[10px] uppercase text-zinc-400 mb-1.5">
-                Phone Number
-              </label>
+            {/* 2. Facebook URL */}
+            <div className="p-4 bg-black/60 border border-white/10 space-y-2">
+              <div className="flex items-center gap-2 text-blue-400">
+                <Facebook className="w-3.5 h-3.5" />
+                <label className="block text-[10px] font-bold uppercase tracking-wider">
+                  2. Facebook Profile / Page URL
+                </label>
+              </div>
               <input
-                type="text"
-                value={formData.phone || ''}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white focus:outline-hidden focus:border-[#0066FF]"
+                type="url"
+                value={formData.facebook_url || ''}
+                onChange={(e) => setFormData({ ...formData, facebook_url: e.target.value })}
+                placeholder="https://facebook.com/yourprofile"
+                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white text-xs focus:outline-hidden focus:border-[#0066FF]"
               />
+              <span className="text-[10px] text-zinc-500 block">
+                Opens your Facebook profile or agency page in a new tab.
+              </span>
+            </div>
+
+            {/* 3. Instagram URL */}
+            <div className="p-4 bg-black/60 border border-white/10 space-y-2">
+              <div className="flex items-center gap-2 text-pink-400">
+                <Instagram className="w-3.5 h-3.5" />
+                <label className="block text-[10px] font-bold uppercase tracking-wider">
+                  3. Instagram Profile URL
+                </label>
+              </div>
+              <input
+                type="url"
+                value={formData.instagram_url || ''}
+                onChange={(e) => setFormData({ ...formData, instagram_url: e.target.value })}
+                placeholder="https://instagram.com/yourprofile"
+                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white text-xs focus:outline-hidden focus:border-[#0066FF]"
+              />
+              <span className="text-[10px] text-zinc-500 block">
+                Opens your Instagram profile directly in a new tab.
+              </span>
+            </div>
+
+            {/* 4. Contact Email */}
+            <div className="p-4 bg-black/60 border border-white/10 space-y-2">
+              <div className="flex items-center gap-2 text-white">
+                <Mail className="w-3.5 h-3.5" style={{ color: currentAccent }} />
+                <label className="block text-[10px] font-bold uppercase tracking-wider">
+                  4. Contact Email Address (mailto: link)
+                </label>
+              </div>
+              <input
+                type="email"
+                required
+                value={formData.contact_email || formData.email || ''}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    contact_email: e.target.value,
+                    email: e.target.value,
+                  })
+                }
+                placeholder="yourname@domain.com"
+                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white text-xs focus:outline-hidden focus:border-[#0066FF]"
+              />
+              <span className="text-[10px] text-zinc-500 block">
+                Launches the user's default mail client with <code className="text-blue-400">mailto:&lt;email&gt;</code> prefilled.
+              </span>
             </div>
           </div>
         </div>
@@ -627,67 +693,6 @@ export const AdminSettingsPage: React.FC = () => {
                 value={formData.client_satisfaction || ''}
                 onChange={(e) => setFormData({ ...formData, client_satisfaction: e.target.value })}
                 placeholder="99%"
-                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white focus:outline-hidden focus:border-[#0066FF]"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Section 4: Social Links */}
-        <div className="p-6 sm:p-8 bg-[#111111] border border-white/10 space-y-6">
-          <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-            <Github className="w-4 h-4" style={{ color: currentAccent }} />
-            <h3 className="font-display font-bold uppercase text-white text-sm">
-              Social Profiles & Ecosystem Links
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            <div>
-              <label className="block text-[10px] uppercase text-zinc-400 mb-1.5">
-                GitHub Profile URL
-              </label>
-              <input
-                type="url"
-                value={formData.social_github || ''}
-                onChange={(e) => setFormData({ ...formData, social_github: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white focus:outline-hidden focus:border-[#0066FF]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[10px] uppercase text-zinc-400 mb-1.5">
-                Facebook Profile URL
-              </label>
-              <input
-                type="url"
-                value={formData.social_facebook || ''}
-                onChange={(e) => setFormData({ ...formData, social_facebook: e.target.value })}
-                placeholder="https://facebook.com/username"
-                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white focus:outline-hidden focus:border-[#0066FF]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[10px] uppercase text-zinc-400 mb-1.5">
-                LinkedIn Profile URL
-              </label>
-              <input
-                type="url"
-                value={formData.social_linkedin || ''}
-                onChange={(e) => setFormData({ ...formData, social_linkedin: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white focus:outline-hidden focus:border-[#0066FF]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[10px] uppercase text-zinc-400 mb-1.5">
-                Twitter / X Profile URL
-              </label>
-              <input
-                type="url"
-                value={formData.social_twitter || ''}
-                onChange={(e) => setFormData({ ...formData, social_twitter: e.target.value })}
                 className="w-full px-3.5 py-2.5 bg-black border border-white/10 text-white focus:outline-hidden focus:border-[#0066FF]"
               />
             </div>

@@ -7,15 +7,25 @@ import {
   Send, 
   MapPin, 
   Clock, 
-  Github, 
-  Linkedin, 
-  Twitter, 
+  Facebook, 
+  Instagram, 
   CheckCircle2, 
-  AlertCircle 
+  AlertCircle,
+  ArrowUpRight
 } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { submitContactMessage } from '../services/api';
 import { PageHeader } from '../components/PageHeader';
+
+// Helper to format WhatsApp direct wa.me chat link
+const formatWhatsAppUrl = (phoneOrNumber?: string): string => {
+  if (!phoneOrNumber) return 'https://wa.me/9779800000000';
+  if (phoneOrNumber.startsWith('http://') || phoneOrNumber.startsWith('https://')) {
+    return phoneOrNumber;
+  }
+  const cleanNumber = phoneOrNumber.replace(/[^0-9]/g, '');
+  return `https://wa.me/${cleanNumber}`;
+};
 
 export const ContactPage: React.FC = () => {
   const { settings } = useSiteSettings();
@@ -161,13 +171,13 @@ export const ContactPage: React.FC = () => {
 
               <div className="space-y-3 text-xs font-mono uppercase tracking-wider">
                 <a
-                  href={`mailto:${settings.email}`}
+                  href={`mailto:${settings.contact_email || settings.email}?subject=Inquiry%20from%20Portfolio%20Website`}
                   className="flex items-center gap-3.5 p-4 bg-black border border-white/10 text-zinc-300 hover:text-white hover:border-[#0066FF] transition-all group"
                 >
                   <Mail className="w-4 h-4 text-[#0066FF]" />
                   <div>
                     <div className="text-[9px] text-zinc-400">Email Address</div>
-                    <div className="font-medium text-white normal-case font-sans text-sm">{settings.email}</div>
+                    <div className="font-medium text-white normal-case font-sans text-sm">{settings.contact_email || settings.email}</div>
                   </div>
                 </a>
 
@@ -188,38 +198,78 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Social Profiles */}
+              {/* Direct Instant Channels (WhatsApp, Facebook, Instagram, Email) */}
               <div className="border-t border-white/10 pt-6">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 mb-3">
-                  Online Profiles
+                  Direct Contact & Social Channels
                 </div>
-                <div className="flex gap-2">
+                <div className="grid grid-cols-2 gap-2.5">
+                  {/* WhatsApp */}
                   <a
-                    href={settings.social_github || 'https://github.com'}
+                    href={formatWhatsAppUrl(settings.whatsapp_number)}
                     target="_blank"
-                    rel="noreferrer"
-                    className="p-3 bg-black border border-white/10 text-zinc-400 hover:text-white hover:border-[#0066FF] transition-all"
-                    aria-label="GitHub"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3.5 bg-black border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/5 text-zinc-300 hover:text-white transition-all group"
+                    aria-label="Direct WhatsApp Chat"
                   >
-                    <Github className="w-4 h-4" />
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M17.472 14.382c-.301-.15-1.781-.878-2.057-.978-.276-.1-.477-.15-.678.15-.2.301-.778.978-.953 1.179-.176.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.501-1.786-1.677-2.087-.176-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.176.2-.301.301-.502.101-.2.05-.376-.025-.526-.075-.15-.678-1.634-.928-2.238-.244-.588-.492-.508-.678-.517-.176-.008-.377-.01-.578-.01s-.527.075-.803.376c-.276.301-1.054 1.03-1.054 2.512 0 1.482 1.079 2.914 1.23 3.115.15.2 2.122 3.24 5.14 4.544.718.311 1.279.496 1.716.635.721.23 1.377.197 1.896.12.578-.087 1.781-.728 2.032-1.431.251-.703.251-1.305.176-1.431-.076-.126-.277-.201-.578-.351zM12.04 2C6.516 2 2.028 6.486 2.028 12c0 1.98.577 3.824 1.573 5.378L2 22l4.781-1.543A9.957 9.957 0 0 0 12.04 22c5.524 0 10.012-4.486 10.012-10S17.564 2 12.04 2z"/>
+                        </svg>
+                      </div>
+                      <span className="text-[11px] font-mono uppercase tracking-wider font-medium">WhatsApp</span>
+                    </div>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
+
+                  {/* Facebook */}
                   <a
-                    href={settings.social_linkedin || 'https://linkedin.com'}
+                    href={settings.facebook_url || 'https://facebook.com'}
                     target="_blank"
-                    rel="noreferrer"
-                    className="p-3 bg-black border border-white/10 text-zinc-400 hover:text-white hover:border-[#0066FF] transition-all"
-                    aria-label="LinkedIn"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3.5 bg-black border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5 text-zinc-300 hover:text-white transition-all group"
+                    aria-label="Facebook Page"
                   >
-                    <Linkedin className="w-4 h-4" />
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+                        <Facebook className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="text-[11px] font-mono uppercase tracking-wider font-medium">Facebook</span>
+                    </div>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
+
+                  {/* Instagram */}
                   <a
-                    href={settings.social_twitter || 'https://twitter.com'}
+                    href={settings.instagram_url || 'https://instagram.com'}
                     target="_blank"
-                    rel="noreferrer"
-                    className="p-3 bg-black border border-white/10 text-zinc-400 hover:text-white hover:border-[#0066FF] transition-all"
-                    aria-label="Twitter / X"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3.5 bg-black border border-white/10 hover:border-pink-500/50 hover:bg-pink-500/5 text-zinc-300 hover:text-white transition-all group"
+                    aria-label="Instagram Profile"
                   >
-                    <Twitter className="w-4 h-4" />
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400 group-hover:scale-110 transition-transform">
+                        <Instagram className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="text-[11px] font-mono uppercase tracking-wider font-medium">Instagram</span>
+                    </div>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+
+                  {/* Email */}
+                  <a
+                    href={`mailto:${settings.contact_email || settings.email}?subject=Inquiry%20from%20Portfolio%20Website`}
+                    className="flex items-center justify-between p-3.5 bg-black border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5 text-zinc-300 hover:text-white transition-all group"
+                    aria-label="Direct Email"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-full bg-blue-500/10 flex items-center justify-center text-[#0066FF] group-hover:scale-110 transition-transform">
+                        <Mail className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="text-[11px] font-mono uppercase tracking-wider font-medium">Email</span>
+                    </div>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#0066FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 </div>
               </div>

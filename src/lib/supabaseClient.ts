@@ -6,7 +6,7 @@ import {
   MOCK_PROOF_SCREENSHOTS,
   MOCK_TEMPLATES,
   MOCK_TEMPLATE_CUSTOMIZATIONS
-} from '../data/mockData';
+} from '../data/seed';
 import { Project, Service, Message, SiteSettings, AdminUser } from '../types';
 
 // Read env configuration
@@ -62,16 +62,16 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   title: PERSONAL_INFO.title,
   role_subtitle: PERSONAL_INFO.roleSubtitle,
   email: PERSONAL_INFO.email,
+  contact_email: PERSONAL_INFO.contact_email,
   phone: PERSONAL_INFO.phone,
+  whatsapp_number: PERSONAL_INFO.whatsapp_number,
+  facebook_url: PERSONAL_INFO.facebook_url,
+  instagram_url: PERSONAL_INFO.instagram_url,
   location: PERSONAL_INFO.location,
   availability_status: PERSONAL_INFO.availabilityStatus,
   experience_years: PERSONAL_INFO.experienceYears,
   projects_completed: PERSONAL_INFO.projectsCompleted,
   client_satisfaction: PERSONAL_INFO.clientSatisfaction,
-  social_github: PERSONAL_INFO.socialLinks.github,
-  social_linkedin: PERSONAL_INFO.socialLinks.linkedin,
-  social_facebook: PERSONAL_INFO.socialLinks.facebook || 'https://facebook.com',
-  social_twitter: PERSONAL_INFO.socialLinks.twitter,
   hero_background_type: 'grid',
   hero_background_url: '',
   accent_color: '#0066FF',

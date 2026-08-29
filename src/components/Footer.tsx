@@ -1,11 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Github, Facebook, Twitter, Mail, ArrowUp } from 'lucide-react';
+import { Facebook, Instagram, Mail, ArrowUp } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+
+// Helper to format WhatsApp direct wa.me chat link
+const formatWhatsAppUrl = (phoneOrNumber?: string): string => {
+  if (!phoneOrNumber) return 'https://wa.me/9779800000000';
+  if (phoneOrNumber.startsWith('http://') || phoneOrNumber.startsWith('https://')) {
+    return phoneOrNumber;
+  }
+  const cleanNumber = phoneOrNumber.replace(/[^0-9]/g, '');
+  return `https://wa.me/${cleanNumber}`;
+};
 
 export const Footer: React.FC = () => {
   const { settings } = useSiteSettings();
   const accent = settings.accent_color || '#0066FF';
+  const email = settings.contact_email || settings.email || 'ashish.thakuree.dev@gmail.com';
+  const whatsAppUrl = formatWhatsAppUrl(settings.whatsapp_number);
+  const facebookUrl = settings.facebook_url || 'https://facebook.com';
+  const instagramUrl = settings.instagram_url || 'https://instagram.com';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -44,38 +58,52 @@ export const Footer: React.FC = () => {
               {settings.role_subtitle}. Architecting digital products with precision, performance, and editorial craft.
             </p>
 
-            <div className="pt-2 flex items-center gap-3">
+            {/* Direct Contact & Social Channels (Strictly WhatsApp, Facebook, Instagram, Email) */}
+            <div className="pt-2 flex items-center gap-2.5">
+              {/* 1. WhatsApp */}
               <a
-                href={settings.social_github || 'https://github.com'}
+                href={whatsAppUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white transition-all text-xs font-mono uppercase"
-                aria-label="GitHub Profile"
+                rel="noopener noreferrer"
+                className="p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-all text-xs font-mono uppercase"
+                aria-label="Direct WhatsApp Chat"
+                title="Chat on WhatsApp"
               >
-                <Github className="w-4 h-4" />
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.301-.15-1.781-.878-2.057-.978-.276-.1-.477-.15-.678.15-.2.301-.778.978-.953 1.179-.176.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.501-1.786-1.677-2.087-.176-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.176.2-.301.301-.502.101-.2.05-.376-.025-.526-.075-.15-.678-1.634-.928-2.238-.244-.588-.492-.508-.678-.517-.176-.008-.377-.01-.578-.01s-.527.075-.803.376c-.276.301-1.054 1.03-1.054 2.512 0 1.482 1.079 2.914 1.23 3.115.15.2 2.122 3.24 5.14 4.544.718.311 1.279.496 1.716.635.721.23 1.377.197 1.896.12.578-.087 1.781-.728 2.032-1.431.251-.703.251-1.305.176-1.431-.076-.126-.277-.201-.578-.351zM12.04 2C6.516 2 2.028 6.486 2.028 12c0 1.98.577 3.824 1.573 5.378L2 22l4.781-1.543A9.957 9.957 0 0 0 12.04 22c5.524 0 10.012-4.486 10.012-10S17.564 2 12.04 2z"/>
+                </svg>
               </a>
+
+              {/* 2. Facebook */}
               <a
-                href={settings.social_facebook || 'https://facebook.com'}
+                href={facebookUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white transition-all text-xs font-mono uppercase"
-                aria-label="Facebook Profile"
+                rel="noopener noreferrer"
+                className="p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-blue-400 hover:border-blue-500/40 transition-all text-xs font-mono uppercase"
+                aria-label="Facebook Page"
+                title="Facebook Page"
               >
                 <Facebook className="w-4 h-4" />
               </a>
+
+              {/* 3. Instagram */}
               <a
-                href={settings.social_twitter || 'https://twitter.com'}
+                href={instagramUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white transition-all text-xs font-mono uppercase"
-                aria-label="Twitter Profile"
+                rel="noopener noreferrer"
+                className="p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-pink-400 hover:border-pink-500/40 transition-all text-xs font-mono uppercase"
+                aria-label="Instagram Profile"
+                title="Instagram Profile"
               >
-                <Twitter className="w-4 h-4" />
+                <Instagram className="w-4 h-4" />
               </a>
+
+              {/* 4. Email */}
               <a
-                href={`mailto:${settings.email}`}
-                className="p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white transition-all"
-                aria-label="Email Contact"
+                href={`mailto:${email}?subject=Inquiry%20from%20Portfolio%20Website`}
+                className="p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white hover:border-white/40 transition-all"
+                aria-label="Send Direct Email"
+                title="Send Email"
               >
                 <Mail className="w-4 h-4" />
               </a>

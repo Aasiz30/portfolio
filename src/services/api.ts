@@ -34,7 +34,7 @@ import {
   MOCK_PROOF_SCREENSHOTS,
   MOCK_TEMPLATES,
   MOCK_TEMPLATE_CUSTOMIZATIONS
-} from '../data/mockData';
+} from '../data/seed';
 
 const STORAGE_KEYS = {
   PROJECTS: 'ashish_portfolio_projects_v1',

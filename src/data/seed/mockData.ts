@@ -7,7 +7,7 @@ import {
   ProofScreenshot,
   DemoTemplate,
   TemplateCustomization
-} from '../types';
+} from '../../types';
 
 export const PERSONAL_INFO = {
   name: "Ashish Shahi Thakuree",
@@ -16,20 +16,16 @@ export const PERSONAL_INFO = {
   tagline: "Engineering bespoke, high-performance web applications with precision, modern aesthetic minimalism, and robust architecture.",
   shortBio: "I partner with ambitious startups, agencies, and forward-thinking founders worldwide to build polished digital products, headless storefronts, and web platforms that drive tangible impact.",
   email: "ashish.thakuree.dev@gmail.com",
+  contact_email: "ashish.thakuree.dev@gmail.com",
   phone: "+977 980-0000000",
+  whatsapp_number: "9779800000000",
+  facebook_url: "https://facebook.com",
+  instagram_url: "https://instagram.com",
   location: "Kathmandu, Nepal / Remote Worldwide",
   availabilityStatus: "Available for select freelance contracts & consulting (Q3/Q4)",
   experienceYears: "1",
   projectsCompleted: "1",
-  clientSatisfaction: "99%",
-  socialLinks: {
-    github: "https://github.com",
-    facebook: "https://facebook.com",
-    linkedin: "https://linkedin.com",
-    twitter: "https://x.com",
-    telegram: "https://t.me",
-    instagram: "https://instagram.com"
-  }
+  clientSatisfaction: "99%"
 };
 
 export const MOCK_PROJECTS: Project[] = [
@@ -460,10 +456,6 @@ export const FAQ_ITEMS = [
     answer: "I maintain clear, asynchronous communication via Slack, Discord, or Email, paired with weekly milestone video calls on Google Meet or Zoom. You'll also receive access to a live staging preview link to test progress in real-time."
   }
 ];
-
-// --------------------------------------------------------------------------
-// BUSINESS ANALYTICS & CRM SEED DATA
-// --------------------------------------------------------------------------
 
 export const MOCK_CLIENTS = [
   {
@@ -943,5 +935,3 @@ export const MOCK_TEMPLATE_CUSTOMIZATIONS: TemplateCustomization[] = [
     created_at: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).toISOString()
   }
 ];
-
-

@@ -20,7 +20,7 @@ import { Service } from '../types';
 import { getServices } from '../services/api';
 import { PageHeader } from '../components/PageHeader';
 import { ProjectCostEstimator } from '../components/ProjectCostEstimator';
-import { FAQ_ITEMS } from '../data/mockData';
+import { FAQ_ITEMS } from '../data/seed';
 import { Link } from 'react-router-dom';
 
 export const ServicesPage: React.FC = () => {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Download, Mail, MapPin, Printer } from 'lucide-react';
-import { PERSONAL_INFO, MOCK_EXPERIENCE, SKILL_CATEGORIES } from '../data/mockData';
+import { PERSONAL_INFO, MOCK_EXPERIENCE, SKILL_CATEGORIES } from '../data/seed';
 
 interface ResumeModalProps {
   isOpen: boolean;

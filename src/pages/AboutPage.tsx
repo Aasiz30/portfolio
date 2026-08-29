@@ -8,7 +8,7 @@ import {
   Terminal, 
   Code2
 } from 'lucide-react';
-import { MOCK_EXPERIENCE, SKILL_CATEGORIES } from '../data/mockData';
+import { MOCK_EXPERIENCE, SKILL_CATEGORIES } from '../data/seed';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { PageHeader } from '../components/PageHeader';
 import { ResumeModal } from '../components/ResumeModal';

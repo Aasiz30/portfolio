@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { Project } from '../types';
 import { getProjectBySlug } from '../services/api';
-import { MOCK_PROJECTS } from '../data/mockData';
+import { MOCK_PROJECTS } from '../data/seed';
 
 export const ProjectDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();

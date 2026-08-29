@@ -1,12 +1,56 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackgroundGlow } from './components/BackgroundGlow';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { SiteSettingsProvider } from './context/SiteSettingsContext';
+import { SiteSettingsProvider, useSiteSettings } from './context/SiteSettingsContext';
 import { AuthProvider } from './context/AuthContext';
+
+// Route SEO Title Manager
+const RouteTitleManager: React.FC = () => {
+  const location = useLocation();
+  const { settings } = useSiteSettings();
+  const authorName = settings.name || 'Ashish Shahi Thakuree';
+
+  useEffect(() => {
+    const path = location.pathname;
+    let title = `${authorName} | Freelance Web Developer`;
+
+    if (path === '/') {
+      title = `${authorName} | Freelance Web Developer & UI/UX Architect`;
+    } else if (path === '/about') {
+      title = `About | ${authorName}`;
+    } else if (path === '/projects') {
+      title = `Featured Projects & Case Studies | ${authorName}`;
+    } else if (path.startsWith('/projects/')) {
+      title = `Case Study | ${authorName}`;
+    } else if (path === '/services') {
+      title = `Services & Pricing Plans | ${authorName}`;
+    } else if (path === '/proof') {
+      title = `Client Proof & Verified Results | ${authorName}`;
+    } else if (path === '/templates') {
+      title = `Pre-built Templates Store | ${authorName}`;
+    } else if (path === '/account') {
+      title = `Client Portal | ${authorName}`;
+    } else if (path === '/login') {
+      title = `Client Sign In | ${authorName}`;
+    } else if (path === '/contact') {
+      title = `Contact & Project Inquiry | ${authorName}`;
+    } else if (path === '/admin/login') {
+      title = `Admin Access | ${authorName}`;
+    } else if (path.startsWith('/admin')) {
+      const sub = path.split('/')[2] || 'dashboard';
+      const capitalized = sub.charAt(0).toUpperCase() + sub.slice(1).replace('-', ' ');
+      title = `Admin ${capitalized} | ${authorName}`;
+    }
+
+    document.title = title;
+  }, [location.pathname, authorName]);
+
+  return null;
+};
 
 // Public Pages
 import { HomePage } from './pages/HomePage';
@@ -59,6 +103,7 @@ export default function App() {
     <SiteSettingsProvider>
       <AuthProvider>
         <BrowserRouter>
+          <RouteTitleManager />
           <Routes>
             {/* Public Portfolio Routes */}
             <Route element={<PublicLayout />}>

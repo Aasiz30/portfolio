@@ -54,16 +54,17 @@ export interface SiteSettings {
   title: string;
   role_subtitle: string;
   email: string;
-  phone: string;
+  contact_email: string;
+  phone?: string;
   location: string;
   availability_status: string;
   experience_years: string;
   projects_completed: string;
   client_satisfaction: string;
-  social_github: string;
-  social_linkedin?: string;
-  social_facebook?: string;
-  social_twitter: string;
+  // Exact 4 Direct Contact Channels
+  whatsapp_number: string;
+  facebook_url: string;
+  instagram_url: string;
   // Appearance & Theme Customization
   hero_background_type?: HeroBackgroundType;
   hero_background_url?: string;
